@@ -146,6 +146,31 @@ export function BulbIcon(p: IconProps = {}) {
   );
 }
 
+/** 🌈 → a soft pastel rainbow over two little clouds — the Rainbow Passage card */
+export function RainbowIcon(p: IconProps = {}) {
+  const { children, ...rest } = svgProps("0 0 64 64", p);
+  // concentric semicircles centered low; filled-stroke arcs keep mass at ~20px.
+  const arc = (r: number) => `M${32 - r} 48 A${r} ${r} 0 0 1 ${32 + r} 48`;
+  return (
+    <svg {...rest}>
+      {children}
+      <path d={arc(25)} stroke="#ff9ec5" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <path d={arc(19)} stroke="#ffd27a" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <path d={arc(13)} stroke="#7fd0ab" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <path d={arc(7)} stroke="#c9b6ff" strokeWidth="6" fill="none" strokeLinecap="round" />
+      {/* soft clouds tucking the rainbow's feet */}
+      <g fill="#ffffff">
+        <ellipse cx="12" cy="49" rx="10" ry="6.5" />
+        <ellipse cx="52" cy="49" rx="10" ry="6.5" />
+      </g>
+      <g fill="#f3eeff">
+        <ellipse cx="12" cy="51" rx="10" ry="4.5" />
+        <ellipse cx="52" cy="51" rx="10" ry="4.5" />
+      </g>
+    </svg>
+  );
+}
+
 /** 🌷 → the Voice Garden tulip (matches the favicon) — hero mark */
 export function TulipIcon(p: IconProps = {}) {
   // viewBox cropped tight to the flower's bounding box (centered on it) so the

@@ -27,3 +27,6 @@ voice-garden-starter.zip
 
 # reference-build audio cache (regenerate via scripts/build_reference_set.py)
 .refcache/
+
+# Raw voice takes captured by record.sh (personal audio — keep local)
+recordings-raw/

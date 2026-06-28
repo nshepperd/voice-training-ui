@@ -670,6 +670,66 @@ a.legend-link {
   font-weight: 600;
 }
 
+/* ---- Rainbow Passage read-along card ---- */
+.passage-toggle {
+  margin-left: auto;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8a6aa8;
+  background: var(--lav-bg);
+  border: 1.5px solid var(--lav-soft);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.passage-toggle:hover {
+  background: var(--lav-soft);
+  transform: translateY(-1px);
+}
+.passage {
+  background: var(--card);
+  border: 1.5px solid var(--pink-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 26px;
+}
+.passage-hint {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b06a96;
+  background: var(--pink-bg);
+  border: 1.5px solid #ffe3f0;
+  border-radius: 16px;
+  padding: 10px 16px;
+}
+.passage-text {
+  margin: 0 0 14px;
+  font-size: 18px;
+  line-height: 1.85;
+  color: var(--ink);
+  letter-spacing: 0.1px;
+  max-width: 60ch;
+}
+.passage-more {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #8a6aa8;
+  background: var(--lav-bg);
+  border: 1.5px solid var(--lav-soft);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.passage-more:hover {
+  background: var(--lav-soft);
+  transform: translateY(-1px);
+}
+
 .stat.is-clickable {
   position: relative;
   cursor: pointer;

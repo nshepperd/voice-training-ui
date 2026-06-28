@@ -19,6 +19,7 @@ import { LineChart, type Point, type ChartBand } from "./components/LineChart";
 import { RecordingCard } from "./components/RecordingCard";
 import { CheatSheet } from "./components/CheatSheet";
 import { RegisterSection } from "./components/RegisterSection";
+import { ReadingPassage } from "./components/ReadingPassage";
 import {
   AnnotationsProvider,
   Note,
@@ -119,6 +120,9 @@ export function App() {
           ))}
         </div>
       )}
+
+      {/* 🌈 Rainbow Passage — read-along script (open by default before the first take) */}
+      <ReadingPassage defaultOpen={R.length === 0} />
 
       {active && (
         <AnnotationsProvider recording={active}>
