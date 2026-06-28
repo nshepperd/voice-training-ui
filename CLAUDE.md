@@ -1,6 +1,6 @@
 # Voice Garden 🌷 — project guide for Claude
 
-A cozy, quantitative **voice-feminization training tracker** for Rachel. She records
+A cozy, quantitative **voice-feminization training tracker** for emily. She records
 herself (usually the Rainbow Passage), tells you what she was practicing, and you
 analyze it and surface — kindly and specifically — what to work on next.
 
@@ -24,7 +24,7 @@ to drive.
 - **Node + npm** — for the dashboard.
 
 **Bootstrap:**
-```fish
+```zsh
 uv sync                                   # Python deps (parselmouth, numpy) → .venv
 cd dashboard-react && npm install         # dashboard deps
 npm run dev                               # → http://localhost:5173
@@ -39,11 +39,11 @@ Refresh the dashboard. Then author that take's insight by following the
 to `00N.tsx` (matching the new recording's id) and fill in the slots.
 
 **Ownership note:** this guide and the skill were written for the original user
-("Rachel"). Treat "the user" as whoever you're working with now — keep the same
+("emily"). Treat "the user" as whoever you're working with now — keep the same
 warm, *compass-not-judge* tone and all the conventions below.
 
 If this is your first time running and it is an empty codebase, please use this info provided to give the user an overview of how to operate this codebase. Be supportive and give them a good experience, I trust you Claude <3
-~ Rachel
+~ emily
 
 ---
 
@@ -156,7 +156,7 @@ voice shape.
 
 - **`src/components/WaveformPlayer.tsx`** — uses `@wavesurfer/react`'s `WavesurferPlayer`
   component. **Generic props** `{ src, duration?, downloadName? }` (not a `Recording`), so it
-  plays *any* clip — Rachel's takes **and** the reference voices. Rendered by `RecordingCard`
+  plays *any* clip — emily's takes **and** the reference voices. Rendered by `RecordingCard`
   (`<WaveformPlayer src={r.audio} duration={r.duration_s} downloadName={…} />`) and by the
   **reference-comparison modal** (see its section below). An `audioBus` module singleton keeps
   only one player playing at a time across the whole app.
@@ -184,7 +184,7 @@ many audio samples as reference points** — instantly answering "where do I sit
 
 **What's on the scale** (`src/components/MetricModal.tsx`):
 - The metric's **colored zone band** (reuses the same `zones.ts` colors as the on-card bar).
-- **Rachel's takes** (#1–#N) as prominent rose dots, each at its true value, with a `#label`
+- **emily's takes** (#1–#N) as prominent rose dots, each at its true value, with a `#label`
   and a thin dashed **guide line** straight down to the bar. When dots cluster, labels are
   bumped up into **stacked lanes** (greedy `assignLanes`) so they never overlap; the guide
   keeps each anchored. The currently-selected take is highlighted pink + enlarged.
@@ -302,7 +302,7 @@ VCTK American refs (/tmp/vctk-ref) ──(uv run + ffmpeg)──► public/refer
                                                           (for the comparison modal)
 ```
 
-**Two layers of analysis** (Rachel's design):
+**Two layers of analysis** (emily's design):
 1. **Standard** → permanent, data-driven dashboard cards + the permanent
    "🎚️ Register & phrasing" visualizer. Fully automated by `analyze.py`.
 2. **Intelligent / per-recording** → you read the detailed data, find the single most

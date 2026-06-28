@@ -1,11 +1,11 @@
 ---
 name: analyze-voice
-description: Analyze one of Rachel's voice-training recordings end to end — run the parselmouth analyzer, intelligently interpret the results, and author per-recording "annotations" (a custom insight + woven-in personalized notes) that surface the most important specific thing to work on. Use whenever Rachel shares a new recording, points at an audio file to analyze, or asks how a take went / what to work on next.
+description: Analyze one of emily's voice-training recordings end to end — run the parselmouth analyzer, intelligently interpret the results, and author per-recording "annotations" (a custom insight + woven-in personalized notes) that surface the most important specific thing to work on. Use whenever emily shares a new recording, points at an audio file to analyze, or asks how a take went / what to work on next.
 ---
 
-# Analyze Rachel's voice (Voice Garden)
+# Analyze emily's voice (Voice Garden)
 
-**Voice Garden** is a voice-feminization training tracker. Rachel records herself (usually
+**Voice Garden** is a voice-feminization training tracker. emily records herself (usually
 the Rainbow Passage), tells you what she was practicing, and you analyze it. There are
 **two layers** and your job spans both:
 
@@ -23,8 +23,7 @@ weaknesses, always actionable and kind.
 
 ## Step 1 — Run the standard analyzer
 
-```fish
-cd /Users/rachel/Downloads/voice-training
+```zsh
 uv run analyze.py "<path to audio>" --label "<what she was practicing>" [--note "..."] [--register-floor 130]
 ```
 
@@ -96,9 +95,8 @@ are in `../../zones`.
 
 ## Step 5 — Verify
 
-```fish
-cd /Users/rachel/Downloads/voice-training/dashboard-react
-npm run build          # must pass (tsc -b && vite build)
+```zsh
+cd dashboard-react && npm run build          # must pass (tsc -b && vite build)
 ```
 `npm run dev` (http://localhost:5173/) hot-reloads new entries and re-fetches data on refresh.
 The recording switcher (pills, or click a card under "All recordings") changes which take is

@@ -48,7 +48,7 @@ VCTK_FEMALE = [294, 297, 299, 300, 301, 305, 306, 308, 310, 318,
                329, 330, 333, 339, 341, 361, 362]
 VCTK_MALE = [311, 315, 334, 345, 360]
 # CMU ARCTIC US studio speakers — available to thicken the thin male side, but
-# DISABLED: Rachel wants a single consistent corpus (VCTK only). Mixing ARCTIC
+# DISABLED: User wants a single consistent corpus (VCTK only). Mixing ARCTIC
 # muddied the refs (its heavy-voiced women + light man collapsed the weight
 # separation and widened F2 overlap). Re-enable by listing speakers here.
 ARCTIC: list[tuple[str, str]] = []
