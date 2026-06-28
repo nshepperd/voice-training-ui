@@ -670,6 +670,238 @@ a.legend-link {
   font-weight: 600;
 }
 
+/* ---- tab switcher ---- */
+.tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 0 0 22px;
+}
+.tabs button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #8a6aa8;
+  background: var(--card);
+  border: 2px solid var(--lav-soft);
+  border-radius: 999px;
+  padding: 9px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 4px 14px rgba(186, 142, 196, 0.12);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.tabs button:hover {
+  transform: translateY(-1px);
+}
+.tabs button.active {
+  color: #fff;
+  background: linear-gradient(135deg, #ff9ec5, #c9b6ff);
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(201, 130, 180, 0.32);
+}
+
+/* ---- live pitch monitor ---- */
+.pm-card {
+  background: var(--card);
+  border: 1.5px solid var(--lav-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 26px;
+}
+.pm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  gap: 16px;
+}
+.pm-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.pm-hz {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.12s;
+}
+.pm-unit {
+  font-size: 18px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.pm-btn {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #7fd0ab, #5fb89a);
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(95, 184, 154, 0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.pm-btn:hover {
+  transform: translateY(-1px);
+}
+.pm-btn.stop {
+  background: linear-gradient(135deg, #ff9ec5, #ff89bb);
+  box-shadow: 0 5px 15px rgba(255, 137, 187, 0.3);
+}
+.pm-scale {
+  position: relative;
+  height: 30px;
+  margin: 6px 0 2px;
+}
+.pm-bands {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pm-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.pm-target {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 0;
+  border-left: 2px dashed #b06a96;
+  transform: translateX(-1px);
+}
+.pm-target-tag {
+  position: absolute;
+  top: -18px;
+  left: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #b06a96;
+  white-space: nowrap;
+}
+.pm-baseline {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 0;
+  border-left: 2px dotted #8a6aa8;
+  opacity: 0.55;
+}
+.pm-needle {
+  position: absolute;
+  top: -7px;
+  bottom: -7px;
+  width: 5px;
+  margin-left: -2.5px;
+  border-radius: 999px;
+  background: #6b5876;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: left 0.08s linear;
+}
+.pm-needle.on {
+  background: #e0379a;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 12px rgba(224, 55, 154, 0.6);
+}
+.pm-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+.pm-feedback {
+  margin: 12px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  min-height: 20px;
+}
+.pm-feedback.on {
+  color: #e0379a;
+}
+.pm-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #c2557f;
+}
+.pm-note {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 12px 2px 0;
+  line-height: 1.6;
+}
+
+/* ---- warm-up routine ---- */
+.warmup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.warmup-card {
+  background: var(--card);
+  border: 1.5px solid var(--pink-soft);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+.warmup-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+.warmup-emoji {
+  font-size: 22px;
+}
+.warmup-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: #8a6aa8;
+}
+.warmup-time {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b06a96;
+  background: var(--pink-bg);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.warmup-how {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.warmup-why {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.warmup-caveat {
+  background: var(--lav-bg);
+  border: 1.5px solid var(--lav-soft);
+  border-radius: 18px;
+  padding: 16px 20px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.warmup-caveat p {
+  margin: 0 0 12px;
+}
+
 /* ---- Rainbow Passage read-along card ---- */
 .passage-toggle {
   margin-left: auto;

@@ -146,6 +146,20 @@ export function BulbIcon(p: IconProps = {}) {
   );
 }
 
+/** 🌬️ → soft breath curls — the Warm-up tab / section */
+export function BreathIcon(p: IconProps = {}) {
+  const { children, ...rest } = svgProps("0 0 64 64", p);
+  return (
+    <svg {...rest}>
+      {children}
+      {/* three drifting breath-streams, each ending in a little curl */}
+      <path d="M8 22 H40 C49 22 49 12 42 12 C37 12 37 18 41 18" stroke="#b6a2f0" strokeWidth="5.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M8 34 H46 C56 34 56 23 48 23 C43 23 43 29 47 29" stroke="#ff9ec5" strokeWidth="5.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M8 46 H38 C47 46 47 37 40 37 C35 37 35 43 39 43" stroke="#7fd0ab" strokeWidth="5.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** 🌈 → a soft pastel rainbow over two little clouds — the Rainbow Passage card */
 export function RainbowIcon(p: IconProps = {}) {
   const { children, ...rest } = svgProps("0 0 64 64", p);

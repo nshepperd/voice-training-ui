@@ -20,6 +20,7 @@ import { RecordingCard } from "./components/RecordingCard";
 import { CheatSheet } from "./components/CheatSheet";
 import { RegisterSection } from "./components/RegisterSection";
 import { ReadingPassage } from "./components/ReadingPassage";
+import { WarmupView } from "./components/WarmupView";
 import {
   AnnotationsProvider,
   Note,
@@ -34,13 +35,17 @@ import {
   TrendsIcon,
   CardsIcon,
   BulbIcon,
+  BreathIcon,
 } from "./components/icons";
+
+type Tab = "dashboard" | "warmup";
 
 export function App() {
   const [recordings, setRecordings] = useState<Recording[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [references, setReferences] = useState<ReferenceVoice[]>([]);
+  const [tab, setTab] = useState<Tab>("dashboard");
   // which metric's reference modal is open + the card rect it grew from
   const [modal, setModal] = useState<{ key: MetricKey; rect: DOMRect } | null>(
     null,
@@ -77,6 +82,8 @@ export function App() {
     (selectedId != null ? R.find((r) => r.id === selectedId) : null) ?? latest;
   const pz = active ? zoneOf(PITCH_ZONES, active.pitch.mean_hz) : null;
   const isLatest = active && latest && active.id === latest.id;
+  // her recent "usual" pitch, marked on the warm-up monitor
+  const baselineHz = latest?.pitch.median_hz ?? null;
 
   const mk = (sel: (r: Recording) => number | null): Point[] =>
     R.map((r) => ({ label: r.id, y: sel(r) }));
@@ -88,7 +95,7 @@ export function App() {
           <TulipIcon title="Voice Garden" /> Voice Garden
         </h1>
         <p>a cozy place to watch your voice bloom 🌱✨</p>
-        {active && (
+        {tab === "dashboard" && active && (
           <div className="latest-banner">
             🌸 <b>#{active.id}</b> &middot; {active.label} &middot;{" "}
             <span style={{ color: "#9d8ba8" }}>{active.date}</span>
@@ -96,6 +103,26 @@ export function App() {
         )}
       </header>
 
+      {/* tab switcher */}
+      <div className="tabs">
+        <button
+          className={tab === "dashboard" ? "active" : ""}
+          onClick={() => setTab("dashboard")}
+        >
+          <TulipIcon /> Dashboard
+        </button>
+        <button
+          className={tab === "warmup" ? "active" : ""}
+          onClick={() => setTab("warmup")}
+        >
+          <BreathIcon /> Warm-up
+        </button>
+      </div>
+
+      {tab === "warmup" && <WarmupView baselineHz={baselineHz} />}
+
+      {tab === "dashboard" && (
+       <>
       {error && (
         <div className="empty">
           couldn't load recordings 🌧️
@@ -386,6 +413,8 @@ export function App() {
         </h2>
         <CheatSheet />
       </section>
+       </>
+      )}
 
       <footer>
         made with 🩷 &middot; numbers are a compass, not a judge &middot; your ears
